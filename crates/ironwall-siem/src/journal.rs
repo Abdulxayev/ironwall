@@ -66,6 +66,9 @@ pub async fn follow(tx: mpsc::Sender<LogEvent>, cancel: CancellationToken) {
     }
 }
 
+// The live reader is Linux-only. The parser stays compiled everywhere so its test runs on
+// every CI platform; without this, non-Linux library builds treat it as unused.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn parse_journal(line: &str) -> Option<LogEvent> {
     let value: serde_json::Value = serde_json::from_str(line).ok()?;
     let message = value.get("MESSAGE")?.as_str()?.to_string();
@@ -111,6 +114,7 @@ pub fn parse_journal(line: &str) -> Option<LogEvent> {
     })
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn priority_name(priority: u32) -> &'static str {
     match priority {
         0 => "emerg",
