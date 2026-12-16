@@ -1,0 +1,6 @@
+target
+data
+.git
+docs/screenshots
+*.md
+!README.md

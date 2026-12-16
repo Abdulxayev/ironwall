@@ -1,0 +1,15 @@
+title: SSH brute force
+id: iw-sigma-ssh-brute
+status: stable
+level: high
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    message|contains:
+      - "failed password"
+      - "authentication failure"
+      - "invalid user"
+  condition: selection | count() by src_ip > 5
+  timeframe: 5m

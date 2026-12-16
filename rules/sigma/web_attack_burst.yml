@@ -1,0 +1,13 @@
+title: Web attack burst
+id: iw-sigma-web-burst
+status: stable
+level: high
+logsource:
+  product: ironwall
+  service: waf
+detection:
+  selection:
+    source_kind: waf
+    action: blocked
+  condition: selection | count() by src_ip > 8
+  timeframe: 1m

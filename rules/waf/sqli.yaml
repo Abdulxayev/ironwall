@@ -1,0 +1,64 @@
+rules:
+  - id: iw-sqli-union
+    name: SQL UNION SELECT
+    category: sqli
+    severity: critical
+    description: UNION-based SQL injection
+    targets: [path, query, body, headers]
+    pattern: '\bunion\s+(all\s+)?select\b'
+  - id: iw-sqli-tautology
+    name: SQL boolean tautology
+    category: sqli
+    severity: high
+    description: Boolean tautology such as OR 1=1
+    targets: [path, query, body, headers]
+    pattern: '\b(or|and)\s+\d+\s*=\s*\d+\b'
+  - id: iw-sqli-quoted
+    name: SQL quoted tautology
+    category: sqli
+    severity: critical
+    description: Quoted tautology such as ' OR '1'='1
+    targets: [path, query, body, headers]
+    pattern: "'\\s*(or|and)\\s+'[^']*'\\s*=\\s*'"
+  - id: iw-sqli-sleep
+    name: SQL time-based function
+    category: sqli
+    severity: critical
+    description: sleep, benchmark, pg_sleep, or WAITFOR DELAY
+    targets: [path, query, body, headers]
+    pattern: '\b(sleep|benchmark|pg_sleep|waitfor\s+delay)\s*\('
+  - id: iw-sqli-schema
+    name: SQL information schema
+    category: sqli
+    severity: high
+    description: References information_schema
+    targets: [path, query, body, headers]
+    pattern: '\binformation_schema\b'
+  - id: iw-sqli-stacked
+    name: SQL stacked query
+    category: sqli
+    severity: critical
+    description: Stacked statement such as ; DROP or ; INSERT
+    targets: [path, query, body, headers]
+    pattern: ';\s*(drop|alter|delete|insert|update|truncate|exec|create)\b'
+  - id: iw-sqli-comment
+    name: SQL comment after a quote
+    category: sqli
+    severity: high
+    description: A quote closed and followed by a SQL comment
+    targets: [path, query, body, headers]
+    pattern: "'\\s*(--|#)"
+  - id: iw-sqli-file
+    name: SQL file access
+    category: sqli
+    severity: critical
+    description: LOAD_FILE or INTO OUTFILE
+    targets: [path, query, body, headers]
+    pattern: '\b(load_file|into\s+(outfile|dumpfile))\b'
+  - id: iw-sqli-error
+    name: SQL error-based function
+    category: sqli
+    severity: high
+    description: extractvalue or updatexml
+    targets: [path, query, body, headers]
+    pattern: '\b(extractvalue|updatexml)\s*\('

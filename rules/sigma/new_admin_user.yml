@@ -1,0 +1,18 @@
+title: Possible new privileged account
+id: iw-sigma-new-admin
+status: stable
+level: high
+logsource:
+  product: any
+  service: auth
+detection:
+  selection:
+    message|contains:
+      - "useradd"
+      - "adduser"
+      - "net localgroup administrators"
+      - "add-localgroupmember"
+      - "usermod -ag sudo"
+      - "usermod -ag wheel"
+  condition: selection
+  timeframe: 5m

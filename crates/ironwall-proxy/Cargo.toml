@@ -1,0 +1,28 @@
+[package]
+name = "ironwall-proxy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "IronWall reverse proxy"
+publish = false
+
+[dependencies]
+bytes.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-rustls.workspace = true
+hyper-util.workspace = true
+ironwall-core = { path = "../ironwall-core" }
+ironwall-waf = { path = "../ironwall-waf" }
+rustls.workspace = true
+rustls-pemfile.workspace = true
+socket2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+url.workspace = true

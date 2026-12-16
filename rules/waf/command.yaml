@@ -1,0 +1,29 @@
+rules:
+  - id: iw-cmd-metachar
+    name: Shell command after a metacharacter
+    category: command
+    severity: critical
+    description: Command separator followed by a shell utility
+    targets: [path, query, body, headers]
+    pattern: '(?:^|[;&|`])\s*(cat|ls|id|whoami|wget|curl|nc|netcat|bash|sh|cmd|powershell|pwsh|uname|chmod|chown|mkfifo|python|perl|php)\b'
+  - id: iw-cmd-subst
+    name: Command substitution
+    category: command
+    severity: critical
+    description: "$() command substitution"
+    targets: [path, query, body, headers]
+    pattern: '\$\([^)]{1,120}\)'
+  - id: iw-cmd-backtick
+    name: Backtick execution
+    category: command
+    severity: critical
+    description: Backtick command execution
+    targets: [path, query, body, headers]
+    pattern: '`[^`]{1,120}`'
+  - id: iw-cmd-interpreter
+    name: Shell interpreter path
+    category: command
+    severity: high
+    description: Explicit shell or command interpreter
+    targets: [path, query, body, headers]
+    pattern: '(?:/bin/(?:ba)?sh\b|cmd\.exe\b|powershell(?:\.exe)?\b)'
