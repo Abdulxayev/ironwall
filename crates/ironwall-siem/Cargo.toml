@@ -1,0 +1,23 @@
+[package]
+name = "ironwall-siem"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Log ingestion, normalization, and Sigma detection for IronWall"
+publish = false
+
+[dependencies]
+chrono.workspace = true
+ironwall-core = { path = "../ironwall-core" }
+ironwall-store = { path = "../ironwall-store" }
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+noyalib.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true

@@ -1,0 +1,22 @@
+services:
+  ironwall:
+    build: .
+    ports:
+      - "8443:8443"
+      - "8080:8080"
+      - "5514:5514/udp"
+    environment:
+      IRONWALL_DATA: /var/lib/ironwall
+      IRONWALL_BIND: 0.0.0.0:8443
+      IRONWALL_TLS: "true"
+    volumes:
+      - ironwall-data:/var/lib/ironwall
+    depends_on:
+      - app
+    restart: unless-stopped
+  app:
+    image: traefik/whoami:v1.10.3
+    expose:
+      - "80"
+volumes:
+  ironwall-data:

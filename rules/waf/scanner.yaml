@@ -1,0 +1,43 @@
+rules:
+  - id: iw-scan-dotenv
+    name: Environment file probe
+    category: scanner
+    severity: high
+    description: Request for a .env file
+    targets: [path]
+    pattern: '(?:^|/)\.env(?:$|\.)'
+  - id: iw-scan-git
+    name: Git metadata probe
+    category: scanner
+    severity: high
+    description: Request for .git
+    targets: [path]
+    pattern: '(?:^|/)\.git(?:/|$)'
+  - id: iw-scan-aws
+    name: Cloud credential probe
+    category: scanner
+    severity: high
+    description: Request for .aws
+    targets: [path]
+    pattern: '(?:^|/)\.aws(?:/|$)'
+  - id: iw-scan-htaccess
+    name: Apache control file probe
+    category: scanner
+    severity: medium
+    description: Request for .htaccess or .htpasswd
+    targets: [path]
+    pattern: '(?:^|/)\.ht(?:access|passwd)(?:$|/)'
+  - id: iw-scan-wp-config
+    name: WordPress config probe
+    category: scanner
+    severity: high
+    description: Request for wp-config.php
+    targets: [path]
+    pattern: '(?:^|/)wp-config\.php$'
+  - id: iw-bot-scanners
+    name: Offensive scanner user agent
+    category: bot
+    severity: high
+    description: User agents of common attack tools such as sqlmap, nikto, nuclei, and nmap
+    targets: [ua]
+    pattern: '(?:sqlmap|nikto|nessus|masscan|zgrab|gobuster|dirbuster|\bdirb\b|nuclei|wpscan|acunetix|openvas|w3af|\bnmap\b|havij|commix|zmeu|skipfish|wapiti|sqlninja|fimap|jbrofuzz|pangolin|ffuf)'

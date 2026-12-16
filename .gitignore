@@ -1,0 +1,12 @@
+/target
+**/target
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,18 @@
+title: Suspicious PowerShell
+id: iw-sigma-powershell
+status: stable
+level: high
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection:
+    message|contains:
+      - "powershell -enc"
+      - "powershell.exe -enc"
+      - "invoke-expression"
+      - "frombase64string"
+      - "-nop -w hidden"
+      - "iex (new-object"
+  condition: selection
+  timeframe: 5m

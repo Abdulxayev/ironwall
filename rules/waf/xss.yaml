@@ -1,0 +1,50 @@
+rules:
+  - id: iw-xss-script
+    name: Script tag
+    category: xss
+    severity: critical
+    description: HTML script tag
+    targets: [path, query, body, headers]
+    pattern: '<\s*script\b'
+  - id: iw-xss-scheme
+    name: JavaScript URL
+    category: xss
+    severity: high
+    description: "javascript: URL scheme"
+    targets: [path, query, body, headers]
+    pattern: 'javascript\s*:'
+  - id: iw-xss-handler
+    name: Inline event handler
+    category: xss
+    severity: high
+    description: Inline handler such as onerror= or onclick=
+    targets: [path, query, body, headers]
+    pattern: '\bon(error|load|click|mouseover|mouseenter|focus|blur|toggle|start)\s*='
+  - id: iw-xss-tag
+    name: Active HTML tag
+    category: xss
+    severity: high
+    description: iframe, object, embed, svg, or math tag
+    targets: [path, query, body, headers]
+    pattern: '<\s*(iframe|object|embed|svg|math)\b'
+  - id: iw-xss-dom
+    name: DOM sink
+    category: xss
+    severity: high
+    description: document.cookie, document.write, or document.location
+    targets: [path, query, body, headers]
+    pattern: 'document\s*\.\s*(cookie|write|location)'
+  - id: iw-xss-data
+    name: HTML data URL
+    category: xss
+    severity: high
+    description: "data:text/html payload"
+    targets: [path, query, body, headers]
+    pattern: 'data\s*:\s*text/html'
+  - id: iw-xss-img
+    name: Image with event handler
+    category: xss
+    severity: high
+    description: img tag carrying an inline event handler
+    targets: [path, query, body, headers]
+    pattern: '<\s*img\b[^>]{0,240}\bon\w+\s*='
